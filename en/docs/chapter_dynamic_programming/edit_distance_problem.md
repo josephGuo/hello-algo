@@ -6,7 +6,7 @@ Edit distance, also called Levenshtein distance, is the fewest edits needed to t
 
     Given two strings $s$ and $t$, return the minimum number of edits needed to transform $s$ into $t$.
     
-    You may insert one character, delete one character, or replace one character with any character.
+    You may insert one character, delete one character, or replace one character with any character. In this problem, each Unicode code point counts as one character. For example, deleting `山` takes one step.
 
 As shown below, changing `kitten` to `sitting` takes 3 edits: 2 replacements and 1 insertion. Changing `hello` to `algo` also takes 3 edits: 2 replacements and 1 deletion.
 
@@ -29,7 +29,7 @@ At each step, we choose an edit to apply to string $s$.
 To form subproblems, we want each editing decision to reduce the size of the remaining problem. Let $s$ and $t$ have lengths $n$ and $m$, respectively. Consider their final characters $s[n-1]$ and $t[m-1]$.
 
 - If $s[n-1]$ and $t[m-1]$ match, skip both and move on to $s[n-2]$ and $t[m-2]$.
-- If $s[n-1]$ and $t[m-1]$ differ, we need to edit $s$ (insert, delete, or replace a character) to resolve the mismatch at the end. We can then skip the resolved characters and work on a smaller problem.
+- If $s[n-1]$ and $t[m-1]$ differ, we can insert $t[m-1]$ at the end of $s$, delete $s[n-1]$, or replace it with $t[m-1]$. Each choice leaves fewer characters to match, so the remaining subproblem is smaller.
 
 Each editing decision on $s$ changes which characters in $s$ and $t$ remain to be matched. The state therefore identifies the characters currently under consideration in $s$ and $t$ by their positions $i$ and $j$. Write the state as $[i, j]$.
 
@@ -66,6 +66,8 @@ When both strings are empty, the edit count is $0$, so $dp[0, 0] = 0$. When $s$ 
 The recurrence for $dp[i, j]$ depends on the cells to the left, above, and diagonally above to the left. Two forward loops can therefore fill the entire $dp$ table.
 
 ### Implementation
+
+In some languages, we first convert the strings into sequences of Unicode code points so we can index them by character. For example, in JavaScript, pass `Array.from(s)` and `Array.from(t)` to the functions below.
 
 ```src
 [file]{edit_distance}-[class]{}-[func]{edit_distance_dp}
