@@ -6,8 +6,6 @@
 
 package chapter_hashing;
 
-import java.nio.charset.StandardCharsets;
-
 public class simple_hash {
     /* 加法哈希 */
     static int addHash(String key) {
@@ -33,24 +31,25 @@ public class simple_hash {
     static int xorHash(String key) {
         int hash = 0;
         final int MODULUS = 1000000007;
-        for (byte b : key.getBytes(StandardCharsets.UTF_8)) {
-            hash ^= Byte.toUnsignedInt(b);
+        for (char c : key.toCharArray()) {
+            hash ^= (int) c;
         }
         return hash % MODULUS;
     }
 
     /* 旋转哈希 */
     static int rotHash(String key) {
-        long hash = 0;
+        int hash = 0;
         final int MODULUS = 1000000007;
         for (char c : key.toCharArray()) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ (int) c) % MODULUS;
+            hash = Integer.rotateLeft(hash, 4);
+            hash = Integer.remainderUnsigned(hash ^ c, MODULUS);
         }
-        return (int) hash;
+        return hash;
     }
 
     public static void main(String[] args) {
-        String key = "Hello 算法";
+        String key = "Hello Algo";
 
         int hash = addHash(key);
         System.out.println("加法哈希值为 " + hash);

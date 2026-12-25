@@ -4,6 +4,7 @@
  * Author: krahets (krahets@163.com)
  */
 
+#include <cstdint>
 #include "../utils/common.hpp"
 
 /* 加法哈希 */
@@ -38,17 +39,18 @@ int xorHash(string key) {
 
 /* 旋转哈希 */
 int rotHash(string key) {
-    long long hash = 0;
+    std::uint32_t hash = 0;
     const int MODULUS = 1000000007;
     for (unsigned char c : key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ (int)c) % MODULUS;
+        hash = (hash << 4) | (hash >> 28);
+        hash = (hash ^ c) % MODULUS;
     }
     return (int)hash;
 }
 
 /* Driver Code */
 int main() {
-    string key = "Hello 算法";
+    string key = "Hello Algo";
 
     int hash = addHash(key);
     cout << "加法哈希值为 " << hash << endl;

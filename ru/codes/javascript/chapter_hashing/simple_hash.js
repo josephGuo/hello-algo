@@ -28,8 +28,8 @@ function mulHash(key) {
 function xorHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
-    for (const b of new TextEncoder().encode(key)) {
-        hash ^= b;
+    for (const c of key) {
+        hash ^= c.charCodeAt(0);
     }
     return hash % MODULUS;
 }
@@ -39,13 +39,14 @@ function rotHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
     for (const c of key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c.charCodeAt(0)) % MODULUS;
+        hash = (hash << 4) | (hash >>> 28);
+        hash = ((hash ^ c.charCodeAt(0)) >>> 0) % MODULUS;
     }
     return hash;
 }
 
 /* Демонстрационный код */
-const key = 'Hello 算法';
+const key = 'Hello Algo';
 
 let hash = addHash(key);
 console.log('Аддитивный хеш: ' + hash);

@@ -4,6 +4,7 @@
  * Author: Gonglja (glj0@outlook.com)
  */
 
+#include <stdint.h>
 #include "../utils/common.h"
 
 /* 덧셈 해시 */
@@ -39,10 +40,11 @@ int xorHash(char *key) {
 
 /* 회전 해시 */
 int rotHash(char *key) {
-    long long hash = 0;
+    uint32_t hash = 0;
     const int MODULUS = 1000000007;
     for (int i = 0; i < strlen(key); i++) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ (unsigned char)key[i]) % MODULUS;
+        hash = (hash << 4) | (hash >> 28);
+        hash = (hash ^ (unsigned char)key[i]) % MODULUS;
     }
 
     return (int)hash;
@@ -50,7 +52,7 @@ int rotHash(char *key) {
 
 /* 실행 예제 */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
     printf("덧셈 해시값: %d\n", hash);
